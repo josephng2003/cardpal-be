@@ -21,15 +21,13 @@ public class HealthController {
 
     @GetMapping("/")
     public String root() {
-        switch (appEnv) {
-            case "local":
-                return "Please visit <a href='http://localhost:8080/api-docs'>/api-docs</a> for API documentations";
-            case "dev":
-                return "Please visit <a href='https://cardpal-be-dev.up.railway.app/api-docs'>/api-docs</a> for API documentations";
-            default:
-                break;
-        }
-        return "";
+        return switch (appEnv) {
+            case "local" ->
+                    "Please visit <a href='http://localhost:8080/api-docs'>/api-docs</a> for API documentations";
+            case "dev" ->
+                    "Please visit <a href='https://cardpal-be-dev.up.railway.app/api-docs'>/api-docs</a> for API documentations";
+            default -> "";
+        };
     }
 
     @GetMapping("/info-sentry")

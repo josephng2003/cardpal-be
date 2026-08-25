@@ -26,7 +26,7 @@ public class HealthController {
                     "Please visit <a href='http://localhost:8080/api-docs'>/api-docs</a> for API documentations";
             case "dev" ->
                     "Please visit <a href='https://cardpal-be-dev.up.railway.app/api-docs'>/api-docs</a> for API documentations";
-            default -> "";
+            default -> appEnv;
         };
     }
 
